@@ -79,7 +79,7 @@ Everything about the agent is in `backend/modules/ai/`:
   - `tools/` holds what the model can call.
   - `index.py` runs one turn.
 - `agent_memory/` is Redis Agent Memory.
-- `semantic_cache/` is the RedisVL cache.
+- `semantic_cache/` is the Redis-backed semantic cache implemented with RedisVL.
 - `providers/` is the model.
 - `types.py` has the types that more than one file uses.
 

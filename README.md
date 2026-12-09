@@ -20,7 +20,7 @@ You will give a trip-planning agent two kinds of memory: what was said in this c
 - The agent runs on [LangGraph](https://langchain-ai.github.io/langgraph/), [FastAPI](https://fastapi.tiangolo.com/) and OpenAI.
 - It finds places and the weather with [Google Maps](https://developers.google.com/maps/ai/maps-experience-agent-tools/reference/mcp).
 - Everything it remembers is kept in [Redis Agent Memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/?utm_source=devrel&utm_medium=workshop).
-- The answers it reuses are kept in a [RedisVL](https://redis.io/docs/latest/develop/ai/redisvl/?utm_source=devrel&utm_medium=workshop) semantic cache.
+- The answers it reuses are stored in a Redis semantic cache, which the app accesses through the [RedisVL](https://redis.io/docs/latest/develop/ai/redisvl/?utm_source=devrel&utm_medium=workshop) library.
 
 ![The trip planner: place cards on the left, the chat and the steps the agent took on the right](docs/images/trip-planner.png)
 
@@ -281,7 +281,7 @@ Full solution:
 
 #### Exercise 6: semantic caching, check the cache
 
-A question that was already answered does not need the agent again. Check the cache first, and if a similar question is in it, return that answer straight away. The cache is RedisVL's [semantic cache](https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/llmcache/?utm_source=devrel&utm_medium=workshop), in the database from your `REDIS_URL`. It compares the meaning of questions, not their words.
+A question that was already answered does not need the agent again. Check the cache first, and if a similar question is in it, return that answer straight away. The cache is stored in the Redis database from your `REDIS_URL`, and the app accesses it through RedisVL's [semantic cache](https://redis.io/docs/latest/develop/ai/redisvl/user_guide/how_to_guides/llmcache/?utm_source=devrel&utm_medium=workshop). It compares the meaning of questions, not their words.
 
 1. **Seed the cache.** Fill the cache with answers to 15 questions about popular places (Goa, Bali, Paris, New York and more), the way the traveler memories were seeded. Each answer comes with its place cards:
 
